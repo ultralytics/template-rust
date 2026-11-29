@@ -33,14 +33,14 @@ After opening a PR:
 ```bash
 cargo test --all --all-features                                          # run all tests (unit, integration, doc tests)
 cargo test example_output_matches_cli                                    # run one test by name
-cargo fmt --all                                                          # format (nightly rustfmt via rust-toolchain.toml)
+cargo fmt --all                                                          # format (rustfmt.toml)
 cargo clippy --all-targets --all-features -- -D warnings                 # lint (CI fails on any warning)
 cargo bench                                                              # criterion benchmarks (benches/example_bench.rs)
 cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info # coverage (CI command)
 cargo deny check                                                         # license/advisory/source checks (deny.toml)
 ```
 
-Toolchain: `rust-toolchain.toml` pins nightly locally because `rustfmt.toml` uses unstable options, but CI runs clippy and tests on stable and `Cargo.toml` sets `rust-version = "1.91"` — keep code stable-compatible. CI matrix is ubuntu/macos/windows.
+Toolchain: everything runs on stable Rust (formatting, clippy, tests, coverage, publish) and `Cargo.toml` sets `rust-version = "1.91"`; there is no `rust-toolchain.toml` and `rustfmt.toml` uses stable options only. CI matrix is ubuntu/macos/windows.
 
 ## Architecture
 
@@ -51,5 +51,4 @@ Publishing: `publish.yml` (push to main or manual dispatch, upstream repo only) 
 ## Conventions
 
 - License headers (`// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license` in Rust files) are added automatically by Ultralytics Actions — don't add or revert them manually.
-- Import style is enforced by `rustfmt.toml`: `StdExternalCrate` grouping with module granularity; comments wrap at 120.
 - Edition 2024. Public APIs get doc comments, with runnable examples where useful (doc tests run in CI).
