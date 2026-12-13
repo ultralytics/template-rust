@@ -1,9 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-This repository is the AGPL-3.0 licensed Ultralytics template for new Rust projects. It is published to crates.io as `ultralytics-template-rust` and ships a minimal library plus binary crate, example tests and benchmarks, and the standard Ultralytics CI, formatting, and publishing workflows to copy and adapt.
-
 ## Core Principles (CRITICAL)
 
 **Less is more. The simplest solution is the best solution.** The action hierarchy for every change: **Delete > Replace > Add**.
@@ -31,24 +27,31 @@ After opening a PR:
 ## Commands
 
 ```bash
-cargo test --all --all-features                                          # run all tests (unit, integration, doc tests)
-cargo test example_output_matches_cli                                    # run one test by name
-cargo fmt --all                                                          # format (rustfmt.toml)
-cargo clippy --all-targets --all-features -- -D warnings                 # lint (CI fails on any warning)
-cargo bench                                                              # criterion benchmarks (benches/example_bench.rs)
-cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info # coverage (CI command)
-cargo deny check                                                         # license/advisory/source checks (deny.toml)
+cargo fmt --all -- --check                                               # format check (CI and format.yml)
+cargo clippy --all-targets --all-features -- -D warnings                 # lint; CI fails on any warning
+cargo test --all --all-features                                          # unit, integration, and doc tests
+cargo test example_output_matches_cli                                    # one test by name
+cargo bench                                                              # criterion benchmarks
+cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info # coverage (CI)
+cargo deny check                                                         # deny.toml; local only, not run in CI
 ```
 
-Toolchain: everything runs on stable Rust (formatting, clippy, tests, coverage, publish) and `Cargo.toml` sets `rust-version = "1.91"`; there is no `rust-toolchain.toml` and `rustfmt.toml` uses stable options only. CI matrix is ubuntu/macos/windows.
+CI (`ci.yml`) runs fmt, clippy, and tests on stable Rust across ubuntu/macos/windows, plus coverage on ubuntu. `rust-version = "1.91"` (MSRV) is declared in `Cargo.toml` but not tested in CI, so avoid language/std features newer than 1.91.
 
-## Architecture
+## Where to look
 
-This is the Ultralytics template for new Rust projects — a minimal lib + bin crate meant to be copied and adapted. `src/lib.rs` exposes the example API (`add_numbers()`, `run_example()`) with doc-tested examples and unit tests; `src/main.rs` is a thin CLI that prints `run_example()`, and integration tests (`tests/basic.rs`) validate both library behavior and the spawned CLI's output. `benches/example_bench.rs` is a criterion benchmark (`harness = false` in `Cargo.toml`). `format.yml` runs Ultralytics Actions on PRs (Prettier, codespell, link checks, AI labels/summaries, plus a nightly `cargo fmt` check) and commits fixes back to the PR branch.
-
-Publishing: `publish.yml` (push to main or manual dispatch, upstream repo only) publishes to crates.io when the `Cargo.toml` version has no existing `v<version>` git tag.
+- Library API (`add_numbers()`, `run_example()`) with doc tests and unit tests → `src/lib.rs`; thin CLI printing `run_example()` → `src/main.rs`.
+- Integration tests, including the spawned CLI's stdout → `tests/basic.rs`; criterion benchmark → `benches/example_bench.rs`.
+- Release → `.github/workflows/publish.yml`; PR formatting, labels, summaries, link checks → `.github/workflows/format.yml`.
 
 ## Conventions
 
+- Edition 2024; `rustfmt.toml` and `clippy.toml` use stable options only, and there is no `rust-toolchain.toml`.
+- Public APIs get `///` doc comments; examples in them run as doc tests in CI.
 - License headers (`// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license` in Rust files) are added automatically by Ultralytics Actions — don't add or revert them manually.
-- Edition 2024. Public APIs get doc comments, with runnable examples where useful (doc tests run in CI).
+
+## Pitfalls
+
+- A push to `main` publishes to crates.io (tag, GitHub release, `cargo publish`, SBOM) whenever the `Cargo.toml` version is not yet on crates.io. Bump `version` only when a release is intended, and update the `ultralytics-template-rust = "<version>"` snippet in `README.md` with it.
+- `Cargo.toml` `include` decides what ships in the crate; new top-level files that the build or package needs must be added there.
+- The `run_example()` string `"Added 1 + 2 = 3"` is asserted in `src/lib.rs`, `tests/basic.rs` (library and CLI stdout with trailing newline), so change them together.

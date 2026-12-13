@@ -2,7 +2,7 @@
 
 # Benchmarks
 
-This directory contains performance benchmarks for the project using [Criterion.rs](https://github.com/bheisler/criterion.rs).
+This directory contains performance benchmarks for the project using [Criterion.rs](https://github.com/criterion-rs/criterion.rs).
 
 ## Running Benchmarks
 
@@ -32,7 +32,8 @@ Open `target/criterion/report/index.html` in your browser to view detailed resul
 Create a new file in this directory following the pattern in `example_bench.rs`:
 
 ```rust
-use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use criterion::{Criterion, criterion_group, criterion_main};
+use std::hint::black_box;
 use ultralytics_template_rust::your_function;
 
 fn benchmark_function(c: &mut Criterion) {
@@ -55,7 +56,7 @@ harness = false
 
 ## Best Practices
 
-- Use `black_box()` to prevent compiler optimizations from skipping code
+- Use `std::hint::black_box()` to prevent compiler optimizations from skipping code
 - Run benchmarks on a quiet system for accurate results
 - Compare benchmarks before and after changes
 - Document performance characteristics and trade-offs
