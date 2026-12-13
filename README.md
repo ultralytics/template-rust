@@ -113,7 +113,7 @@ fn main() {
 
 ### 🧾 Releases
 
-- Publishes on `main` pushes (or manual `workflow_dispatch`) when `Cargo.toml`'s version is not yet published on crates.io.
+- Publishes on `main` pushes (or manual `workflow_dispatch` with the `publish` input enabled) when `Cargo.toml`'s version is not yet published on crates.io.
 - Crate name: `ultralytics-template-rust`; tags follow `v<version>` from `Cargo.toml`.
 - Requires repository secrets: `CARGO_REGISTRY_TOKEN` (crates.io), `GITHUB_TOKEN` (built-in), and `OPENAI_API_KEY` for AI release notes.
 - Workflow order: the `check` job cuts the `v<version>` tag and GitHub release first, then `cargo publish` runs only after fmt, clippy, and tests pass.
