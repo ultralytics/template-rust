@@ -8,7 +8,6 @@ configuration, and essential tooling to streamline development. By using this te
 ensure consistency, maintain high quality standards, and accelerate the setup process for new Rust-based software.
 
 [![Template CI](https://github.com/ultralytics/template-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/ultralytics/template-rust/actions/workflows/ci.yml)
-[![Ultralytics Actions](https://github.com/ultralytics/template-rust/actions/workflows/format.yml/badge.svg)](https://github.com/ultralytics/template-rust/actions/workflows/format.yml)
 [![Publish](https://github.com/ultralytics/template-rust/actions/workflows/publish.yml/badge.svg)](https://github.com/ultralytics/template-rust/actions/workflows/publish.yml)
 [![codecov](https://codecov.io/gh/ultralytics/template-rust/graph/badge.svg?token=K9IunpFzjS)](https://app.codecov.io/gh/ultralytics/template-rust)
 [![Crates.io MSRV](https://img.shields.io/crates/msrv/ultralytics-template-rust)](https://github.com/ultralytics/template-rust/blob/main/Cargo.toml)
@@ -44,9 +43,8 @@ your-project/
 │   └── example_bench.rs
 ├── docs/                      # Additional Markdown docs (optional)
 │   └── README.md
-├── .github/workflows/         # CI, formatting, publish pipelines
+├── .github/workflows/         # CI and publish pipelines
 │   ├── ci.yml
-│   ├── format.yml
 │   └── publish.yml
 ├── .gitignore                 # Git ignore rules for Rust
 ├── rustfmt.toml               # Formatting configuration

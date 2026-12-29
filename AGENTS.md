@@ -18,7 +18,7 @@ NEVER push to `main`. NEVER force push. Always start work in a new git worktree 
 
 After opening a PR:
 
-1. Wait for the automated PR review and auto-format commit from Ultralytics Actions (`format.yml`), then pull and address every finding.
+1. Wait for the automated PR review and auto-format commit from the Ultralytics GitHub App, then pull and address every finding.
 2. Review the full diff in-session against the Core Principles, performance, and the review gate above, then batch the fixes into one commit and push. After each round of bot or human commits, pull and resume the same reviewer on `<last-reviewed-sha>..HEAD` plus anything that delta could have invalidated. Repeat until the local head matches the live head.
 3. Hand off or merge only on a clean final pass: one cold full-diff review returning LGTM with no findings, on a head that is still live at merge time.
 4. Never fight other commits: Ultralytics Actions pushes auto-format and header commits, and multiple users may work on the same PR. `git pull --rebase` before pushing; never reset or revert commits you did not author.
@@ -27,7 +27,7 @@ After opening a PR:
 ## Commands
 
 ```bash
-cargo fmt --all -- --check                                               # format check (CI and format.yml)
+cargo fmt --all -- --check                                               # format check (CI)
 cargo clippy --all-targets --all-features -- -D warnings                 # lint; CI fails on any warning
 cargo test --all --all-features                                          # unit, integration, and doc tests
 cargo test example_output_matches_cli                                    # one test by name
@@ -42,7 +42,7 @@ CI (`ci.yml`) runs fmt, clippy, and tests on stable Rust across ubuntu/macos/win
 
 - Library API (`add_numbers()`, `run_example()`) with doc tests and unit tests → `src/lib.rs`; thin CLI printing `run_example()` → `src/main.rs`.
 - Integration tests, including the spawned CLI's stdout → `tests/basic.rs`; criterion benchmark → `benches/example_bench.rs`.
-- Release → `.github/workflows/publish.yml`; PR formatting, labels, summaries, link checks → `.github/workflows/format.yml`.
+- Release → `.github/workflows/publish.yml`; PR formatting, labels, summaries, reviews → the Ultralytics GitHub App, with no workflow here.
 
 ## Conventions
 
