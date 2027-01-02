@@ -29,7 +29,7 @@ This template is organized for intuitive navigation and a clear understanding of
 - `rustfmt.toml`, `clippy.toml`, `deny.toml`: Formatting, lint, and dependency-audit configuration.
 - `.gitignore`: Git ignore rules tailored for Cargo builds and IDEs.
 - `LICENSE`: Project license file (default AGPL-3.0-or-later).
-- `.github/workflows/`: GitHub Actions for CI, formatting, and publishing the crate.
+- `.github/workflows/`: GitHub Actions for CI, the CLA check, and publishing the crate.
 
 ```plaintext
 your-project/
@@ -114,7 +114,7 @@ fn main() {
 - Publishes on `main` pushes (or manual `workflow_dispatch` with the `publish` input enabled) when `Cargo.toml`'s version is not yet published on crates.io.
 - Crate name: `ultralytics-template-rust`; tags follow `v<version>` from `Cargo.toml`.
 - Requires repository secrets: `CARGO_REGISTRY_TOKEN` (crates.io), `GITHUB_TOKEN` (built-in), and `OPENAI_API_KEY` for AI release notes.
-- Workflow order: the `check` job cuts the `v<version>` tag and GitHub release first, then `cargo publish` runs only after fmt, clippy, and tests pass.
+- Workflow order: fmt, clippy, and tests must pass before the `v<version>` tag and GitHub release are created, then `cargo publish` runs.
 
 ## 🔧 Utilizing the Template
 
